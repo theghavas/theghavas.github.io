@@ -3,7 +3,19 @@ name: Alexander Ghavas
 tagline: Revenue-First AI Systems · Official Framer Creator
 ---
 
-**I help businesses losing revenue to slow follow-ups and manual busywork capture more deals and cut operating costs, using custom AI systems they own outright.**
+**Hey, I'm Alex. Official Framer Creator ($2B, $12K+ ARR) building AI systems that save teams $43K+/yr.
+
+→ $43K+/yr saved (25 hrs/wk): 155+ custom emails in 2 min ($0.09/run)
+→ <15s lead reply (<$0.01/lead): n8n + AI scores buyers & updates CRM
+→ $12K+ product engine: 33-module AI ships 53 assets + sites overnight
+
+What I build:
+• Speed-to-lead & CRM routers that qualify leads and reply in seconds
+• n8n, Make, Python & Claude Code workflows that kill manual copy and paste
+• Automated lead sourcing and custom outreach for pennies per batch
+• AI drafting for emails, proposals, and reports with 1-click Slack approval
+• Scheduled AI pipelines that build, publish, and report overnight
+• Clean web control panels so your team runs everything in one click**
 
 ## Why teams work with me
 
