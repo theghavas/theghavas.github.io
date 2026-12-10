@@ -3,8 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexander Ghavas</title>
-  <meta name="description" content="AI automation systems, custom workflows, and reusable AI photo studios for businesses." />
+  <title>Alexander Ghavas | AI Automation &amp; Visual Systems</title>
+  <meta name="description" content="I build AI automation systems, custom workflows, and reusable AI photo studios for teams that want to eliminate manual work and ship faster." />
+  <link rel="canonical" href="https://theghavas.github.io/" />
+  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alexander Ghavas | AI Automation &amp; Visual Systems" />
+  <meta property="og:description" content="AI automation systems, custom workflows, and reusable AI photo studios for teams that want to eliminate manual work and ship faster." />
+  <meta property="og:url" content="https://theghavas.github.io/" />
+  <meta property="og:image" content="https://theghavas.github.io/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Alexander Ghavas | AI Automation &amp; Visual Systems" />
+  <meta name="twitter:description" content="AI automation systems, custom workflows, and reusable AI photo studios for teams." />
+  <meta name="twitter:image" content="https://theghavas.github.io/avatar.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexander Ghavas",
+    "url": "https://theghavas.github.io/",
+    "image": "https://theghavas.github.io/avatar.jpg",
+    "jobTitle": "AI Automation & Visual Systems Builder",
+    "sameAs": [
+      "https://www.framer.com/@theghavas/",
+      "https://www.upwork.com/freelancers/~018f8b463c1be32cb8"
+    ]
+  }
+  </script>
+
   <script>
     (function () {
       var saved = localStorage.getItem('theme');
@@ -13,13 +41,18 @@
       }
     })();
   </script>
+
   <style>
     :root {
       --bg: #ffffff;
       --fg: #37352f;
       --heading: #191919;
       --muted: #71717a;
+      --card-bg: #fafafa;
+      --card-border: #e4e4e7;
+      --avatar-border: rgba(24, 24, 27, 0.1);
       --link-border: rgba(25, 25, 25, 0.3);
+      --code-bg: #f4f4f5;
       --switch-bg: #e4e4e7;
       --switch-border: #d4d4d8;
       --switch-thumb: #ffffff;
@@ -32,7 +65,11 @@
       --fg: #dcdcdc;
       --heading: #f5f5f5;
       --muted: #a1a1aa;
+      --card-bg: #1f1f1f;
+      --card-border: #2e2e2e;
+      --avatar-border: rgba(255, 255, 255, 0.12);
       --link-border: rgba(245, 245, 245, 0.35);
+      --code-bg: #27272a;
       --switch-bg: #27272a;
       --switch-border: #3f3f46;
       --switch-thumb: #fafafa;
@@ -59,26 +96,61 @@
     main {
       max-width: 680px;
       margin: 0 auto;
-      padding: 72px 24px 96px;
+      padding: 64px 24px 96px;
     }
 
-    .top-row {
+    .profile-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      padding: 18px 20px;
       margin-bottom: 36px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center 20%;
+      flex-shrink: 0;
+      border: 1px solid var(--avatar-border);
+      background-color: var(--switch-bg);
+    }
+
+    .profile-meta {
+      min-width: 0;
     }
 
     h1 {
       color: var(--heading);
-      font-size: 2.25rem;
+      font-size: 1.5rem;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.025em;
+      margin: 0;
     }
 
-    h2 {
+    .tagline {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin: 4px 0 0 0;
+    }
+
+    #content h2 {
       color: var(--heading);
       font-size: 1.375rem;
       font-weight: 700;
@@ -88,23 +160,58 @@
       margin-bottom: 10px;
     }
 
-    p {
+    #content h2:first-child {
+      margin-top: 0;
+    }
+
+    #content h3 {
+      color: var(--heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    #content p {
       margin-bottom: 12px;
     }
 
-    ol {
+    #content ol,
+    #content ul {
       padding-left: 22px;
       margin-top: 8px;
       margin-bottom: 12px;
     }
 
-    li {
+    #content li {
       margin-bottom: 10px;
       padding-left: 4px;
     }
 
-    li::marker {
+    #content li::marker {
       color: var(--fg);
+    }
+
+    #content blockquote {
+      border-left: 2px solid var(--card-border);
+      padding-left: 14px;
+      color: var(--muted);
+      margin: 14px 0;
+    }
+
+    #content hr {
+      border: none;
+      border-top: 1px solid var(--card-border);
+      margin: 28px 0;
+    }
+
+    #content code {
+      background-color: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.875em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     strong {
@@ -172,16 +279,39 @@
       transform: translateX(18px);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       main {
-        padding: 48px 20px 72px;
+        padding: 40px 18px 72px;
+      }
+
+      .profile-card {
+        padding: 16px;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .profile-left {
+        gap: 12px;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
       }
 
       h1 {
-        font-size: 1.875rem;
+        font-size: 1.25rem;
       }
 
-      h2 {
+      .tagline {
+        font-size: 0.85rem;
+      }
+
+      .theme-control {
+        margin-top: 2px;
+      }
+
+      #content h2 {
         font-size: 1.25rem;
       }
     }
@@ -189,8 +319,21 @@
 </head>
 <body>
   <main>
-    <div class="top-row">
-      <h1>Alexander Ghavas</h1>
+    <header class="profile-card">
+      <div class="profile-left">
+        <img
+          src="./avatar.jpg"
+          alt="Alexander Ghavas"
+          class="avatar"
+          width="58"
+          height="58"
+        />
+        <div class="profile-meta">
+          <h1 id="profile-name">Alexander Ghavas</h1>
+          <p id="profile-tagline" class="tagline">AI Automation &amp; Visual Systems &middot; Official Framer Creator</p>
+        </div>
+      </div>
+
       <div class="theme-control">
         <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
@@ -217,27 +360,29 @@
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
       </div>
-    </div>
+    </header>
 
-    <h2>What I do</h2>
-    <p>I build AI automation systems, custom workflows, and reusable AI photo studios for businesses that want to cut manual work and move faster.</p>
+    <article id="content">
+      <h2>What I do</h2>
+      <p>I build AI automation systems, custom workflows, and reusable AI photo studios for teams that want to eliminate manual work and ship faster.</p>
 
-    <h2>Overview</h2>
-    <p>Most teams lose hours every week to repetitive admin: chasing leads manually, moving data between tools, or waiting weeks on agencies for new product visuals. Instead of adding more headcount or bloated software, I build focused systems your team owns and runs in-house.</p>
+      <h2>Overview</h2>
+      <p>Most teams lose hours every week to repetitive admin: chasing leads by hand, copying data between tools, or waiting weeks on agencies for product visuals. Instead of adding headcount or bloated software, I build focused systems your team owns and runs in-house.</p>
 
-    <h2>What I build</h2>
-    <ol>
-      <li><strong>Speed-to-Lead &amp; CRM Systems:</strong> Automated responses in under 60 seconds, AI lead qualification, and direct calendar booking synced to your CRM.</li>
-      <li><strong>Workflow Automation:</strong> Custom n8n, Make, Python, and Claude Code pipelines that connect your inbox, forms, sheets, and internal tools without manual copy-paste.</li>
-      <li><strong>AI Photo Studios (Figma Weave):</strong> Reusable, brand-locked image workflows for physical product brands, turning a single packshot into studio-grade lifestyle visuals in minutes.</li>
-      <li><strong>Fast Web &amp; Control Panels:</strong> Clean Framer sites and lightweight web dashboards so your team can run everything in one click.</li>
-    </ol>
+      <h2>What I build</h2>
+      <ol>
+        <li><strong>Speed-to-Lead &amp; CRM Systems:</strong> Instant responses in under 60 seconds, AI lead qualification, and direct calendar booking synced straight to your CRM.</li>
+        <li><strong>Workflow Automation:</strong> Custom n8n, Make, Python, and Claude Code pipelines connecting your inbox, forms, sheets, and internal tools with zero manual copy-paste.</li>
+        <li><strong>AI Photo Studios:</strong> Reusable, brand-locked image workflows for physical product brands, turning a single packshot into studio-grade lifestyle visuals in minutes.</li>
+        <li><strong>Fast Web &amp; Control Panels:</strong> Clean Framer sites and lightweight web dashboards so your team can run everything in one click.</li>
+      </ol>
 
-    <h2>Guarantee</h2>
-    <p>"Fixed scope, clear delivery in days instead of months, and you own everything I build. If the system does not perform as agreed, you pay $0."</p>
+      <h2>Guarantee</h2>
+      <p>"Fixed scope, delivery in days instead of months, and full ownership of everything I build. If the system does not perform as agreed, you pay $0."</p>
 
-    <h2>Contact</h2>
-    <p>Book a 15-minute intro: <a href="https://cal.com/alexander-ghavas/quick-chat" target="_blank" rel="noopener">cal.com/alexander-ghavas/quick-chat</a></p>
+      <h2>Contact</h2>
+      <p>Book a 15-minute intro: <a href="https://cal.com/alexander-ghavas/quick-chat" target="_blank" rel="noopener">cal.com/alexander-ghavas/quick-chat</a></p>
+    </article>
   </main>
 
   <script>
@@ -245,7 +390,7 @@
       var btn = document.getElementById('theme-toggle');
       var root = document.documentElement;
 
-      function sync() {
+      function syncTheme() {
         var isDark = root.classList.contains('dark');
         btn.setAttribute('aria-checked', String(isDark));
       }
@@ -253,10 +398,165 @@
       btn.addEventListener('click', function () {
         var isDark = root.classList.toggle('dark');
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        sync();
+        syncTheme();
       });
 
-      sync();
+      syncTheme();
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatInline(text) {
+        var out = escapeHtml(text);
+        out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, function (_, label, url) {
+          var isMail = url.indexOf('mailto:') === 0;
+          var attrs = isMail ? '' : ' target="_blank" rel="noopener"';
+          return '<a href="' + url + '"' + attrs + '>' + label + '</a>';
+        });
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        var meta = {};
+        var body = md.replace(/\r\n/g, '\n');
+
+        if (body.indexOf('---\n') === 0) {
+          var endIdx = body.indexOf('\n---', 4);
+          if (endIdx !== -1) {
+            var headerLines = body.slice(4, endIdx).split('\n');
+            headerLines.forEach(function (line) {
+              var sep = line.indexOf(':');
+              if (sep !== -1) {
+                var key = line.slice(0, sep).trim().toLowerCase();
+                var val = line.slice(sep + 1).trim();
+                meta[key] = val;
+              }
+            });
+            body = body.slice(endIdx + 4).trim();
+          }
+        }
+
+        var lines = body.split('\n');
+        var html = [];
+        var listType = null;
+        var paragraph = [];
+
+        function flushParagraph() {
+          if (paragraph.length) {
+            html.push('<p>' + formatInline(paragraph.join(' ')) + '</p>');
+            paragraph = [];
+          }
+        }
+
+        function closeList() {
+          if (listType) {
+            html.push('</' + listType + '>');
+            listType = null;
+          }
+        }
+
+        lines.forEach(function (raw) {
+          var line = raw.trim();
+
+          if (!line) {
+            flushParagraph();
+            closeList();
+            return;
+          }
+
+          if (/^---+$/.test(line)) {
+            flushParagraph();
+            closeList();
+            html.push('<hr />');
+            return;
+          }
+
+          var h2 = line.match(/^##\s+(.+)/);
+          if (h2) {
+            flushParagraph();
+            closeList();
+            html.push('<h2>' + formatInline(h2[1]) + '</h2>');
+            return;
+          }
+
+          var h3 = line.match(/^###\s+(.+)/);
+          if (h3) {
+            flushParagraph();
+            closeList();
+            html.push('<h3>' + formatInline(h3[1]) + '</h3>');
+            return;
+          }
+
+          var quote = line.match(/^>\s+(.+)/);
+          if (quote) {
+            flushParagraph();
+            closeList();
+            html.push('<blockquote>' + formatInline(quote[1]) + '</blockquote>');
+            return;
+          }
+
+          var ol = line.match(/^\d+\.\s+(.+)/);
+          if (ol) {
+            flushParagraph();
+            if (listType !== 'ol') {
+              closeList();
+              html.push('<ol>');
+              listType = 'ol';
+            }
+            html.push('<li>' + formatInline(ol[1]) + '</li>');
+            return;
+          }
+
+          var ul = line.match(/^[-*]\s+(.+)/);
+          if (ul) {
+            flushParagraph();
+            if (listType !== 'ul') {
+              closeList();
+              html.push('<ul>');
+              listType = 'ul';
+            }
+            html.push('<li>' + formatInline(ul[1]) + '</li>');
+            return;
+          }
+
+          closeList();
+          paragraph.push(line);
+        });
+
+        flushParagraph();
+        closeList();
+
+        return { meta: meta, html: html.join('\n') };
+      }
+
+      fetch('./content.md', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Failed to load content.md');
+          return res.text();
+        })
+        .then(function (text) {
+          var parsed = renderMarkdown(text);
+          if (parsed.meta.name) {
+            document.getElementById('profile-name').textContent = parsed.meta.name;
+          }
+          if (parsed.meta.tagline) {
+            document.getElementById('profile-tagline').textContent = parsed.meta.tagline;
+          }
+          if (parsed.html) {
+            document.getElementById('content').innerHTML = parsed.html;
+          }
+        })
+        .catch(function () {
+          // Keep static fallback HTML intact
+        });
     })();
   </script>
 </body>
